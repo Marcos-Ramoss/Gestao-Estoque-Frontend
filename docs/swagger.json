@@ -1,0 +1,3187 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+      "title": "Sistema de Controle de Estoque API",
+      "description": "API REST para Sistema de Controle de Estoque com integração ao Mercado Livre",
+      "contact": {
+        "name": "Marcos Oliveira",
+        "email": "marcos@controleestoque.com"
+      },
+      "version": "1.0.0"
+    },
+    "servers": [
+      {
+        "url": "http://localhost:8080/api",
+        "description": "Generated server url"
+      }
+    ],
+    "security": [
+      {
+        "bearerAuth": []
+      }
+    ],
+    "tags": [
+      {
+        "name": "Produtos",
+        "description": "Operações relacionadas a produtos"
+      },
+      {
+        "name": "Usuários",
+        "description": "Operações relacionadas a usuários"
+      },
+      {
+        "name": "Movimentações de Estoque",
+        "description": "Operações relacionadas a movimentações de estoque"
+      },
+      {
+        "name": "Relatórios",
+        "description": "Operações relacionadas a relatórios do sistema"
+      },
+      {
+        "name": "Vendas",
+        "description": "Operações relacionadas a vendas de produtos"
+      },
+      {
+        "name": "Autenticação",
+        "description": "Operações de autenticação e autorização"
+      },
+      {
+        "name": "Comissões",
+        "description": "Operações relacionadas a comissões de vendas"
+      },
+      {
+        "name": "Categorias",
+        "description": "Operações relacionadas a categorias"
+      }
+    ],
+    "paths": {
+      "/vendas/{id}": {
+        "get": {
+          "tags": [
+            "Vendas"
+          ],
+          "summary": "Buscar venda por ID",
+          "description": "Retorna uma venda específica pelo ID",
+          "operationId": "buscarPorId",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VendaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "Vendas"
+          ],
+          "summary": "Atualizar venda",
+          "description": "Atualiza uma venda existente",
+          "operationId": "atualizar",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateVendaRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VendaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "Vendas"
+          ],
+          "summary": "Excluir venda",
+          "description": "Exclui uma venda",
+          "operationId": "excluir",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/usuarios/{id}": {
+        "get": {
+          "tags": [
+            "Usuários"
+          ],
+          "summary": "Buscar usuário por ID",
+          "description": "Retorna um usuário específico pelo ID",
+          "operationId": "buscarPorId_1",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "Usuários"
+          ],
+          "summary": "Atualizar usuário",
+          "description": "Atualiza um usuário existente",
+          "operationId": "atualizar_1",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateUsuarioRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "Usuários"
+          ],
+          "summary": "Excluir usuário",
+          "description": "Exclui um usuário",
+          "operationId": "excluir_1",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/usuarios/{id}/desativar": {
+        "put": {
+          "tags": [
+            "Usuários"
+          ],
+          "summary": "Desativar usuário",
+          "description": "Desativa um usuário",
+          "operationId": "desativar",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/usuarios/{id}/ativar": {
+        "put": {
+          "tags": [
+            "Usuários"
+          ],
+          "summary": "Ativar usuário",
+          "description": "Ativa um usuário",
+          "operationId": "ativar",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/produtos/{id}": {
+        "get": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Buscar produto por ID",
+          "description": "Retorna um produto específico pelo ID",
+          "operationId": "buscarPorId_2",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProdutoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Atualizar produto",
+          "description": "Atualiza um produto existente",
+          "operationId": "atualizar_2",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateProdutoRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProdutoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Excluir produto",
+          "description": "Exclui um produto",
+          "operationId": "excluir_2",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/produtos/{id}/desativar": {
+        "put": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Desativar produto",
+          "description": "Desativa um produto",
+          "operationId": "desativar_1",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProdutoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/produtos/{id}/ativar": {
+        "put": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Ativar produto",
+          "description": "Ativa um produto",
+          "operationId": "ativar_1",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProdutoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/categorias/{id}": {
+        "get": {
+          "tags": [
+            "Categorias"
+          ],
+          "summary": "Buscar categoria por ID",
+          "description": "Retorna uma categoria específica pelo ID",
+          "operationId": "buscarPorId_5",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CategoriaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "Categorias"
+          ],
+          "summary": "Atualizar categoria",
+          "description": "Atualiza uma categoria existente",
+          "operationId": "atualizar_3",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateCategoriaRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CategoriaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "Categorias"
+          ],
+          "summary": "Excluir categoria",
+          "description": "Exclui uma categoria",
+          "operationId": "excluir_3",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/categorias/{id}/desativar": {
+        "put": {
+          "tags": [
+            "Categorias"
+          ],
+          "summary": "Desativar categoria",
+          "description": "Desativa uma categoria",
+          "operationId": "desativar_2",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CategoriaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/categorias/{id}/ativar": {
+        "put": {
+          "tags": [
+            "Categorias"
+          ],
+          "summary": "Ativar categoria",
+          "description": "Ativa uma categoria",
+          "operationId": "ativar_2",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CategoriaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/vendas": {
+        "get": {
+          "tags": [
+            "Vendas"
+          ],
+          "summary": "Listar vendas",
+          "description": "Retorna lista paginada de vendas com filtros",
+          "operationId": "listar",
+          "parameters": [
+            {
+              "name": "produtoId",
+              "in": "query",
+              "description": "ID do produto",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "vendedorId",
+              "in": "query",
+              "description": "ID do vendedor",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "mercadoLivreId",
+              "in": "query",
+              "description": "ID do Mercado Livre",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data início (formato: yyyy-MM-dd'T'HH:mm:ss)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data fim (formato: yyyy-MM-dd'T'HH:mm:ss)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "Número da página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "Quantidade por página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Campo para ordenação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "data"
+              }
+            },
+            {
+              "name": "orderDirection",
+              "in": "query",
+              "description": "Direção da ordenação (asc/desc)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "desc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListResponseVendaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Vendas"
+          ],
+          "summary": "Criar venda",
+          "description": "Cria uma nova venda e automaticamente dá baixa no estoque",
+          "operationId": "criar",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateVendaRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VendaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/usuarios": {
+        "get": {
+          "tags": [
+            "Usuários"
+          ],
+          "summary": "Listar usuários",
+          "description": "Retorna lista paginada de usuários com filtros",
+          "operationId": "listar_1",
+          "parameters": [
+            {
+              "name": "search",
+              "in": "query",
+              "description": "Termo de busca",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "role",
+              "in": "query",
+              "description": "Papel do usuário",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "ADMIN",
+                  "VENDEDOR",
+                  "VISUALIZADOR"
+                ]
+              }
+            },
+            {
+              "name": "ativo",
+              "in": "query",
+              "description": "Status do usuário",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "Número da página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "Quantidade por página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Campo para ordenação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "createdAt"
+              }
+            },
+            {
+              "name": "orderDirection",
+              "in": "query",
+              "description": "Direção da ordenação (asc/desc)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "desc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListResponseUsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Usuários"
+          ],
+          "summary": "Criar usuário",
+          "description": "Cria um novo usuário",
+          "operationId": "criar_1",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateUsuarioRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/produtos": {
+        "get": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Listar produtos",
+          "description": "Retorna lista paginada de produtos com filtros",
+          "operationId": "listar_2",
+          "parameters": [
+            {
+              "name": "search",
+              "in": "query",
+              "description": "Termo de busca",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "categoriaId",
+              "in": "query",
+              "description": "ID da categoria",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "ativo",
+              "in": "query",
+              "description": "Status do produto",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "Número da página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "Quantidade por página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Campo para ordenação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "createdAt"
+              }
+            },
+            {
+              "name": "orderDirection",
+              "in": "query",
+              "description": "Direção da ordenação (asc/desc)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "desc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListResponseProdutoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Criar produto",
+          "description": "Cria um novo produto",
+          "operationId": "criar_2",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateProdutoRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProdutoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/movimentacoes": {
+        "get": {
+          "tags": [
+            "Movimentações de Estoque"
+          ],
+          "summary": "Listar movimentações",
+          "description": "Retorna lista paginada de movimentações com filtros",
+          "operationId": "listar_3",
+          "parameters": [
+            {
+              "name": "produtoId",
+              "in": "query",
+              "description": "ID do produto",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "tipo",
+              "in": "query",
+              "description": "Tipo de movimentação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "ENTRADA",
+                  "SAIDA",
+                  "AJUSTE"
+                ]
+              }
+            },
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data início (formato: yyyy-MM-dd'T'HH:mm:ss)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data fim (formato: yyyy-MM-dd'T'HH:mm:ss)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "Número da página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "Quantidade por página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Campo para ordenação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "data"
+              }
+            },
+            {
+              "name": "orderDirection",
+              "in": "query",
+              "description": "Direção da ordenação (asc/desc)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "desc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListResponseMovimentacaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Movimentações de Estoque"
+          ],
+          "summary": "Criar movimentação",
+          "description": "Cria uma movimentação genérica (entrada, saída ou ajuste)",
+          "operationId": "criar_3",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateMovimentacaoRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MovimentacaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/movimentacoes/saida": {
+        "post": {
+          "tags": [
+            "Movimentações de Estoque"
+          ],
+          "summary": "Registrar saída de estoque",
+          "description": "Registra uma saída de estoque e atualiza o saldo do produto",
+          "operationId": "registrarSaida",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaidaEstoqueRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MovimentacaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/movimentacoes/entrada": {
+        "post": {
+          "tags": [
+            "Movimentações de Estoque"
+          ],
+          "summary": "Registrar entrada de estoque",
+          "description": "Registra uma entrada de estoque e atualiza o saldo do produto",
+          "operationId": "registrarEntrada",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntradaEstoqueRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MovimentacaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/comissoes/calcular": {
+        "post": {
+          "tags": [
+            "Comissões"
+          ],
+          "summary": "Calcular comissão",
+          "description": "Calcula o valor da comissão baseado no valor da venda e percentual",
+          "operationId": "calcularComissao",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalcularComissaoRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/categorias": {
+        "get": {
+          "tags": [
+            "Categorias"
+          ],
+          "summary": "Listar categorias",
+          "description": "Retorna lista de todas as categorias ativas",
+          "operationId": "listarTodas",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CategoriaResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Categorias"
+          ],
+          "summary": "Criar categoria",
+          "description": "Cria uma nova categoria",
+          "operationId": "criar_4",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateCategoriaRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CategoriaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/auth/logout": {
+        "post": {
+          "tags": [
+            "Autenticação"
+          ],
+          "summary": "Logout",
+          "description": "Realiza logout no sistema",
+          "operationId": "logout",
+          "responses": {
+            "200": {
+              "description": "OK"
+            }
+          }
+        }
+      },
+      "/auth/login": {
+        "post": {
+          "tags": [
+            "Autenticação"
+          ],
+          "summary": "Login",
+          "description": "Realiza login no sistema e retorna token JWT",
+          "operationId": "login",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/vendas/vendedor/{vendedorId}": {
+        "get": {
+          "tags": [
+            "Vendas"
+          ],
+          "summary": "Buscar vendas por vendedor",
+          "description": "Retorna vendas de um vendedor específico",
+          "operationId": "buscarVendasPorVendedor",
+          "parameters": [
+            {
+              "name": "vendedorId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "Número da página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "Quantidade por página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Campo para ordenação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "data"
+              }
+            },
+            {
+              "name": "orderDirection",
+              "in": "query",
+              "description": "Direção da ordenação (asc/desc)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "desc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListResponseVendaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/relatorios/vendas/produtos-mais-vendidos": {
+        "get": {
+          "tags": [
+            "Relatórios"
+          ],
+          "summary": "Produtos mais vendidos",
+          "description": "Retorna ranking dos produtos mais vendidos em um período",
+          "operationId": "relatorioProdutosMaisVendidos",
+          "parameters": [
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data de início (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data de fim (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "limite",
+              "in": "query",
+              "description": "Limite de produtos no ranking",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ProdutoMaisVendidoResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/relatorios/vendas/periodo": {
+        "get": {
+          "tags": [
+            "Relatórios"
+          ],
+          "summary": "Relatório de vendas por período",
+          "description": "Retorna estatísticas de vendas em um período",
+          "operationId": "relatorioVendasPeriodo",
+          "parameters": [
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data de início (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data de fim (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RelatorioVendasPeriodoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/relatorios/receita/periodo": {
+        "get": {
+          "tags": [
+            "Relatórios"
+          ],
+          "summary": "Receita total por período",
+          "description": "Retorna receita total em um período",
+          "operationId": "relatorioReceitaPeriodo",
+          "parameters": [
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data de início (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data de fim (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/relatorios/estoque/resumo": {
+        "get": {
+          "tags": [
+            "Relatórios"
+          ],
+          "summary": "Resumo do estoque",
+          "description": "Retorna resumo geral do estoque com estatísticas",
+          "operationId": "relatorioResumoEstoque",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RelatorioResumoEstoqueResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/relatorios/estoque/movimentacoes": {
+        "get": {
+          "tags": [
+            "Relatórios"
+          ],
+          "summary": "Relatório de movimentações de estoque",
+          "description": "Retorna movimentações de estoque por período",
+          "operationId": "relatorioMovimentacoesEstoque",
+          "parameters": [
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data de início (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data de fim (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RelatorioMovimentacaoResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/relatorios/estoque/baixo": {
+        "get": {
+          "tags": [
+            "Relatórios"
+          ],
+          "summary": "Relatório de estoque baixo",
+          "description": "Retorna produtos com estoque abaixo do mínimo configurado",
+          "operationId": "relatorioEstoqueBaixo",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RelatorioEstoqueBaixoResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/relatorios/comissoes/total": {
+        "get": {
+          "tags": [
+            "Relatórios"
+          ],
+          "summary": "Total de comissões por período",
+          "description": "Retorna total de comissões em um período",
+          "operationId": "relatorioTotalComissoes",
+          "parameters": [
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data de início (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data de fim (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/produtos/todos": {
+        "get": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Listar todos os produtos",
+          "description": "Retorna lista de todos os produtos ativos",
+          "operationId": "listarTodos",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ProdutoResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/produtos/sku/{sku}": {
+        "get": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Buscar produto por SKU",
+          "description": "Retorna um produto específico pelo SKU",
+          "operationId": "buscarPorSku",
+          "parameters": [
+            {
+              "name": "sku",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProdutoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/produtos/estoque-baixo": {
+        "get": {
+          "tags": [
+            "Produtos"
+          ],
+          "summary": "Listar produtos com estoque baixo",
+          "description": "Retorna produtos com estoque atual \u003C= estoque mínimo",
+          "operationId": "listarProdutosComEstoqueBaixo",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ProdutoResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/movimentacoes/{id}": {
+        "get": {
+          "tags": [
+            "Movimentações de Estoque"
+          ],
+          "summary": "Buscar movimentação por ID",
+          "description": "Retorna uma movimentação específica pelo ID",
+          "operationId": "buscarPorId_3",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MovimentacaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/movimentacoes/produto/{produtoId}": {
+        "get": {
+          "tags": [
+            "Movimentações de Estoque"
+          ],
+          "summary": "Listar movimentações por produto",
+          "description": "Retorna histórico de movimentações de um produto",
+          "operationId": "listarPorProduto",
+          "parameters": [
+            {
+              "name": "produtoId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/MovimentacaoResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/comissoes": {
+        "get": {
+          "tags": [
+            "Comissões"
+          ],
+          "summary": "Listar comissões",
+          "description": "Retorna lista paginada de comissões com filtros",
+          "operationId": "listar_4",
+          "parameters": [
+            {
+              "name": "vendedorId",
+              "in": "query",
+              "description": "ID do vendedor",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "produtoId",
+              "in": "query",
+              "description": "ID do produto",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "mercadoLivreId",
+              "in": "query",
+              "description": "ID do Mercado Livre",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data início (formato: yyyy-MM-dd'T'HH:mm:ss)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data fim (formato: yyyy-MM-dd'T'HH:mm:ss)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "Número da página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "Quantidade por página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Campo para ordenação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "data"
+              }
+            },
+            {
+              "name": "orderDirection",
+              "in": "query",
+              "description": "Direção da ordenação (asc/desc)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "desc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListResponseComissaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/comissoes/{id}": {
+        "get": {
+          "tags": [
+            "Comissões"
+          ],
+          "summary": "Buscar comissão por ID",
+          "description": "Retorna uma comissão específica pelo ID",
+          "operationId": "buscarPorId_4",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ComissaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/comissoes/vendedores": {
+        "get": {
+          "tags": [
+            "Comissões"
+          ],
+          "summary": "Listar vendedores com comissões",
+          "description": "Retorna lista de vendedores que possuem comissões",
+          "operationId": "listarVendedoresComComissoes",
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/VendedorResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/comissoes/vendedor/{vendedorId}": {
+        "get": {
+          "tags": [
+            "Comissões"
+          ],
+          "summary": "Buscar comissões por vendedor",
+          "description": "Retorna comissões de um vendedor específico",
+          "operationId": "buscarComissoesPorVendedor",
+          "parameters": [
+            {
+              "name": "vendedorId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "description": "Número da página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 1
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "Quantidade por página",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int32",
+                "default": 10
+              }
+            },
+            {
+              "name": "orderBy",
+              "in": "query",
+              "description": "Campo para ordenação",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "data"
+              }
+            },
+            {
+              "name": "orderDirection",
+              "in": "query",
+              "description": "Direção da ordenação (asc/desc)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "default": "desc"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListResponseComissaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/comissoes/relatorio/vendedor/{vendedorId}": {
+        "get": {
+          "tags": [
+            "Comissões"
+          ],
+          "summary": "Relatório de comissões por vendedor",
+          "description": "Gera relatório detalhado de comissões de um vendedor em um período",
+          "operationId": "gerarRelatorioComissoesPorVendedor",
+          "parameters": [
+            {
+              "name": "vendedorId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data de início (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data de fim (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RelatorioComissaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/comissoes/calcular/{vendedorId}": {
+        "get": {
+          "tags": [
+            "Comissões"
+          ],
+          "summary": "Calcular comissão total do vendedor",
+          "description": "Calcula o total de comissões de um vendedor em um período",
+          "operationId": "calcularComissaoTotal",
+          "parameters": [
+            {
+              "name": "vendedorId",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "dataInicio",
+              "in": "query",
+              "description": "Data de início (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            {
+              "name": "dataFim",
+              "in": "query",
+              "description": "Data de fim (formato: yyyy-MM-dd)",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "*/*": {
+                  "schema": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "UpdateVendaRequest": {
+          "required": [
+            "produtoId",
+            "quantidade",
+            "valorVenda",
+            "vendedorId"
+          ],
+          "type": "object",
+          "properties": {
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "vendedorId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "quantidade": {
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorVenda": {
+              "type": "number"
+            },
+            "percentualComissao": {
+              "type": "number"
+            },
+            "mercadoLivreId": {
+              "type": "string"
+            }
+          }
+        },
+        "VendaResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nomeProduto": {
+              "type": "string"
+            },
+            "skuProduto": {
+              "type": "string"
+            },
+            "categoriaProduto": {
+              "type": "string"
+            },
+            "vendedorId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nomeVendedor": {
+              "type": "string"
+            },
+            "emailVendedor": {
+              "type": "string"
+            },
+            "quantidade": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorVenda": {
+              "type": "number"
+            },
+            "comissao": {
+              "type": "number"
+            },
+            "percentualComissao": {
+              "type": "number"
+            },
+            "mercadoLivreId": {
+              "type": "string"
+            },
+            "dataVenda": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "UpdateUsuarioRequest": {
+          "required": [
+            "email",
+            "nome"
+          ],
+          "type": "object",
+          "properties": {
+            "nome": {
+              "maxLength": 100,
+              "minLength": 2,
+              "type": "string"
+            },
+            "email": {
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "ADMIN",
+                "VENDEDOR",
+                "VISUALIZADOR"
+              ]
+            },
+            "ativo": {
+              "type": "boolean"
+            }
+          }
+        },
+        "UsuarioResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nome": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "ADMIN",
+                "VENDEDOR",
+                "VISUALIZADOR"
+              ]
+            },
+            "ativo": {
+              "type": "boolean"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "CreateProdutoRequest": {
+          "required": [
+            "categoriaId",
+            "nome",
+            "precoCusto",
+            "precoVenda",
+            "sku"
+          ],
+          "type": "object",
+          "properties": {
+            "nome": {
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            },
+            "descricao": {
+              "type": "string"
+            },
+            "sku": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            },
+            "precoCusto": {
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "type": "number"
+            },
+            "precoVenda": {
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "type": "number"
+            },
+            "estoqueMinimo": {
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32"
+            },
+            "categoriaId": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        },
+        "CategoriaResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nome": {
+              "type": "string"
+            },
+            "descricao": {
+              "type": "string"
+            },
+            "ativo": {
+              "type": "boolean"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "ProdutoResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nome": {
+              "type": "string"
+            },
+            "descricao": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            },
+            "precoCusto": {
+              "type": "number"
+            },
+            "precoVenda": {
+              "type": "number"
+            },
+            "estoqueAtual": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "estoqueMinimo": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "ativo": {
+              "type": "boolean"
+            },
+            "categoria": {
+              "$ref": "#/components/schemas/CategoriaResponse"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "CreateCategoriaRequest": {
+          "required": [
+            "nome"
+          ],
+          "type": "object",
+          "properties": {
+            "nome": {
+              "maxLength": 100,
+              "minLength": 2,
+              "type": "string"
+            },
+            "descricao": {
+              "type": "string"
+            }
+          }
+        },
+        "CreateVendaRequest": {
+          "required": [
+            "produtoId",
+            "quantidade",
+            "valorVenda",
+            "vendedorId"
+          ],
+          "type": "object",
+          "properties": {
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "vendedorId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "quantidade": {
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorVenda": {
+              "type": "number"
+            },
+            "percentualComissao": {
+              "type": "number"
+            },
+            "mercadoLivreId": {
+              "type": "string"
+            }
+          }
+        },
+        "CreateUsuarioRequest": {
+          "required": [
+            "email",
+            "nome",
+            "senha"
+          ],
+          "type": "object",
+          "properties": {
+            "nome": {
+              "maxLength": 100,
+              "minLength": 2,
+              "type": "string"
+            },
+            "email": {
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            },
+            "senha": {
+              "maxLength": 255,
+              "minLength": 6,
+              "type": "string"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "ADMIN",
+                "VENDEDOR",
+                "VISUALIZADOR"
+              ]
+            }
+          }
+        },
+        "CreateMovimentacaoRequest": {
+          "required": [
+            "produtoId",
+            "quantidade",
+            "tipo"
+          ],
+          "type": "object",
+          "properties": {
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "tipo": {
+              "type": "string",
+              "enum": [
+                "ENTRADA",
+                "SAIDA",
+                "AJUSTE"
+              ]
+            },
+            "quantidade": {
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "motivo": {
+              "type": "string"
+            }
+          }
+        },
+        "MovimentacaoResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "produtoNome": {
+              "type": "string"
+            },
+            "produtoSku": {
+              "type": "string"
+            },
+            "tipo": {
+              "type": "string",
+              "enum": [
+                "ENTRADA",
+                "SAIDA",
+                "AJUSTE"
+              ]
+            },
+            "quantidade": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "motivo": {
+              "type": "string"
+            },
+            "data": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "SaidaEstoqueRequest": {
+          "required": [
+            "produtoId",
+            "quantidade"
+          ],
+          "type": "object",
+          "properties": {
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "quantidade": {
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "motivo": {
+              "maxLength": 500,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        },
+        "EntradaEstoqueRequest": {
+          "required": [
+            "produtoId",
+            "quantidade"
+          ],
+          "type": "object",
+          "properties": {
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "quantidade": {
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "precoCusto": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "motivo": {
+              "type": "string"
+            }
+          }
+        },
+        "CalcularComissaoRequest": {
+          "required": [
+            "percentualComissao",
+            "valorVenda"
+          ],
+          "type": "object",
+          "properties": {
+            "valorVenda": {
+              "type": "number"
+            },
+            "percentualComissao": {
+              "type": "number"
+            }
+          }
+        },
+        "LoginRequest": {
+          "required": [
+            "email",
+            "senha"
+          ],
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "senha": {
+              "type": "string"
+            }
+          }
+        },
+        "LoginResponse": {
+          "type": "object",
+          "properties": {
+            "token": {
+              "type": "string"
+            },
+            "tipo": {
+              "type": "string"
+            },
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nome": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "ADMIN",
+                "VENDEDOR",
+                "VISUALIZADOR"
+              ]
+            }
+          }
+        },
+        "ListResponseVendaResponse": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/VendaResponse"
+              }
+            },
+            "pagination": {
+              "$ref": "#/components/schemas/PaginationInfo"
+            }
+          }
+        },
+        "PaginationInfo": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "limit": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "total": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "totalPages": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "ListResponseUsuarioResponse": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/UsuarioResponse"
+              }
+            },
+            "pagination": {
+              "$ref": "#/components/schemas/PaginationInfo"
+            }
+          }
+        },
+        "ProdutoMaisVendidoResponse": {
+          "type": "object",
+          "properties": {
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nomeProduto": {
+              "type": "string"
+            },
+            "skuProduto": {
+              "type": "string"
+            },
+            "categoriaProduto": {
+              "type": "string"
+            },
+            "quantidadeVendida": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorTotalVendas": {
+              "type": "number"
+            },
+            "valorMedioVenda": {
+              "type": "number"
+            },
+            "numeroVendas": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "estoqueAtual": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "RelatorioVendasPeriodoResponse": {
+          "type": "object",
+          "properties": {
+            "periodoInicio": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "periodoFim": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "totalVendas": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "totalProdutosVendidos": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorTotalVendas": {
+              "type": "number"
+            },
+            "comissaoTotal": {
+              "type": "number"
+            },
+            "totalVendedores": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "ticketMedio": {
+              "type": "number"
+            }
+          }
+        },
+        "RelatorioResumoEstoqueResponse": {
+          "type": "object",
+          "properties": {
+            "totalProdutos": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "produtosComEstoque": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "produtosSemEstoque": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "produtosEstoqueBaixo": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "produtosEstoqueCritico": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorTotalEstoque": {
+              "type": "number"
+            },
+            "valorMedioProduto": {
+              "type": "number"
+            },
+            "totalMovimentacoes": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "RelatorioMovimentacaoResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nomeProduto": {
+              "type": "string"
+            },
+            "skuProduto": {
+              "type": "string"
+            },
+            "categoriaProduto": {
+              "type": "string"
+            },
+            "tipo": {
+              "type": "string",
+              "enum": [
+                "ENTRADA",
+                "SAIDA",
+                "AJUSTE"
+              ]
+            },
+            "quantidade": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "motivo": {
+              "type": "string"
+            },
+            "data": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "RelatorioEstoqueBaixoResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nome": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            },
+            "categoria": {
+              "type": "string"
+            },
+            "estoqueAtual": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "estoqueMinimo": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "precoVenda": {
+              "type": "number"
+            },
+            "diferenca": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "ListResponseProdutoResponse": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ProdutoResponse"
+              }
+            },
+            "pagination": {
+              "$ref": "#/components/schemas/PaginationInfo"
+            }
+          }
+        },
+        "ListResponseMovimentacaoResponse": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/MovimentacaoResponse"
+              }
+            },
+            "pagination": {
+              "$ref": "#/components/schemas/PaginationInfo"
+            }
+          }
+        },
+        "ComissaoResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "vendedorId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nomeVendedor": {
+              "type": "string"
+            },
+            "emailVendedor": {
+              "type": "string"
+            },
+            "produtoId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nomeProduto": {
+              "type": "string"
+            },
+            "skuProduto": {
+              "type": "string"
+            },
+            "quantidade": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorVenda": {
+              "type": "number"
+            },
+            "comissao": {
+              "type": "number"
+            },
+            "percentualComissao": {
+              "type": "number"
+            },
+            "mercadoLivreId": {
+              "type": "string"
+            },
+            "dataVenda": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "ListResponseComissaoResponse": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ComissaoResponse"
+              }
+            },
+            "pagination": {
+              "$ref": "#/components/schemas/PaginationInfo"
+            }
+          }
+        },
+        "VendedorResponse": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nome": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "ativo": {
+              "type": "boolean"
+            }
+          }
+        },
+        "RelatorioComissaoResponse": {
+          "type": "object",
+          "properties": {
+            "vendedorId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nomeVendedor": {
+              "type": "string"
+            },
+            "emailVendedor": {
+              "type": "string"
+            },
+            "periodoInicio": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "periodoFim": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "totalVendas": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "valorTotalVendas": {
+              "type": "number"
+            },
+            "comissaoTotal": {
+              "type": "number"
+            },
+            "percentualComissao": {
+              "type": "number"
+            },
+            "detalhesVendas": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ComissaoResponse"
+              }
+            }
+          }
+        }
+      },
+      "securitySchemes": {
+        "bearerAuth": {
+          "type": "http",
+          "description": "Token JWT para autenticação",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+    }
+  }

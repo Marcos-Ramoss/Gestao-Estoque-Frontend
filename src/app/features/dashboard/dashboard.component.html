@@ -1,0 +1,64 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Bem-vindo ao Sistema de Controle de Estoque</p>
+  </div>
+
+  <div class="dashboard-content">
+    <p-card header="Sistema Funcionando" [style]="{ width: '100%', maxWidth: '600px' }">
+      <div class="status-list">
+        <div class="status-item">
+          <i class="pi pi-check-circle status-icon success"></i>
+          <span>Autenticação implementada com sucesso!</span>
+        </div>
+        <div class="status-item">
+          <i class="pi pi-check-circle status-icon success"></i>
+          <span>Interceptors funcionando</span>
+        </div>
+        <div class="status-item">
+          <i class="pi pi-check-circle status-icon success"></i>
+          <span>Guards configurados</span>
+        </div>
+        <div class="status-item">
+          <i class="pi pi-check-circle status-icon success"></i>
+          <span>Tema aplicado</span>
+        </div>
+      </div>
+      
+      <p-divider></p-divider>
+      
+      <div class="user-info">
+        <h3>
+          <i class="pi pi-user"></i>
+          Informações do Usuário
+        </h3>
+        <div class="user-details">
+          <div class="user-detail">
+            <strong>Nome:</strong> {{ obterInformacoesUsuario().nome }}
+          </div>
+          <div class="user-detail">
+            <strong>Email:</strong> {{ obterInformacoesUsuario().email }}
+          </div>
+          <div class="user-detail">
+            <strong>Role:</strong> 
+            <span class="role-badge" [class]="'role-' + obterInformacoesUsuario().role?.toLowerCase()">
+              {{ obterInformacoesUsuario().role }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+
+      <div class="actions">
+        <p-button 
+          label="Logout" 
+          icon="pi pi-sign-out" 
+          severity="danger"
+          (click)="fazerLogout()"
+          [style]="{ width: '100%' }"
+        ></p-button>
+      </div>
+    </p-card>
+  </div>
+</div>

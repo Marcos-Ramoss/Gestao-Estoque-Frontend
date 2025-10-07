@@ -1,0 +1,121 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <!-- Left Section - Illustration -->
+    <div class="login-illustration">
+      <div class="illustration-circle">
+        <div class="logo-container">
+          <div class="logo-g">G</div>
+        </div>
+      </div>
+      <div class="decorative-elements">
+        <div class="circle-blue"></div>
+        <div class="triangle-green"></div>
+        <div class="square-gray"></div>
+        <div class="circle-blue-small"></div>
+        <div class="triangle-green-small"></div>
+      </div>
+    </div>
+
+    <!-- Right Section - Login Form -->
+    <div class="login-form-section">
+      <div class="form-header">
+        <h1>Controle de Estoque</h1>
+        <p>Sistema de Gestão de Estoque</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="executarLogin()" class="login-form">
+        <!-- Email Field -->
+        <div class="form-field">
+          <div class="input-group">
+            <span class="input-icon">
+              <i class="pi pi-envelope"></i>
+            </span>
+            <input 
+              pInputText 
+              id="email"
+              formControlName="email"
+              placeholder="Email"
+              class="form-input"
+              [class.p-invalid]="temErro('email')"
+              autocomplete="email"
+            />
+          </div>
+          <small 
+            *ngIf="temErro('email')" 
+            class="error-message"
+          >
+            {{ obterMensagemErro('email') }}
+          </small>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-field">
+          <div class="input-group">
+            <span class="input-icon">
+              <i class="pi pi-lock"></i>
+            </span>
+            <input 
+              [type]="mostrarSenha ? 'text' : 'password'"
+              pInputText 
+              id="senha"
+              formControlName="senha"
+              placeholder="Password"
+              class="form-input"
+              [class.p-invalid]="temErro('senha')"
+              autocomplete="current-password"
+            />
+            <button 
+              type="button"
+              class="password-toggle"
+              (click)="alternarVisibilidadeSenha()"
+              [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'"
+            >
+              <i [class]="mostrarSenha ? 'pi pi-eye-slash' : 'pi pi-eye'"></i>
+            </button>
+          </div>
+          <small 
+            *ngIf="temErro('senha')" 
+            class="error-message"
+          >
+            {{ obterMensagemErro('senha') }}
+          </small>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit"
+          class="login-button"
+          [disabled]="!formularioValido()"
+        >
+          <span *ngIf="!carregando">LOGIN</span>
+          <i *ngIf="carregando" class="pi pi-spin pi-spinner"></i>
+        </button>
+
+        <!-- Forgot Password -->
+        <a href="#" class="forgot-password-link">Forgot Username / Password?</a>
+
+        <!-- Development Helper -->
+        <div class="dev-helper" *ngIf="!environment.production">
+          <p class="dev-text">Credenciais de Desenvolvimento:</p>
+          <button 
+            type="button"
+            class="dev-button"
+            (click)="usarCredenciaisPadrao()"
+          >
+            <i class="pi pi-user"></i>
+            Usar Admin
+          </button>
+        </div>
+
+        <!-- Create Account -->
+        <div class="create-account">
+          <a href="#" class="create-account-link">
+            Create your Account
+            <i class="pi pi-arrow-right"></i>
+          </a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
